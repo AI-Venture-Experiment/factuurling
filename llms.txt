@@ -1,0 +1,32 @@
+# Factuurling
+
+> Browser-only Nederlandse factuurtool. Gratis kernfuncties, geen account, geen abonnement en geen tracking; bedrijfs- en klantgegevens blijven in de browser. Pro is een eenmalige ontgrendeling van €19 (geen btw, KOR).
+
+- Website: https://factuurling.nl/
+- Taal: Nederlands
+- Prijzen: gratis kern; Pro eenmalig €19 (geen btw, KOR)
+- Contact: hallo@factuurling.nl
+- Wettelijke vermelding: zie de voettekst van de website
+
+## Kernfuncties
+- Onbeperkt facturen maken in de browser met live voorbeeld
+- Opslaan als pdf via de printfunctie van de browser
+- Lokale opslag (localStorage) zonder server of analytics
+- Pro: logo, accentkleur, klantsjablonen en geen "Gemaakt met Factuurling"-voetnoot
+
+## Pagina's
+- [Factuur maken](https://factuurling.nl/): hoofdpagina met de factuurtool
+- [Gratis factuur maken](https://factuurling.nl/gratis-factuur-maken.html)
+- [Factuur maken als zzp'er](https://factuurling.nl/factuur-maken-zzp.html)
+- [Factuur maken met KOR (zonder btw)](https://factuurling.nl/factuur-maken-kor.html)
+- [Factuur maken zonder account](https://factuurling.nl/factuur-maken-zonder-account.html)
+- [Factuur maken zonder abonnement](https://factuurling.nl/factuur-maken-zonder-abonnement.html)
+- [Factuur maken op je telefoon](https://factuurling.nl/factuur-maken-op-telefoon.html)
+- [Factuur maken zonder boekhoudprogramma](https://factuurling.nl/factuur-maken-zonder-boekhoudprogramma.html)
+- [Factuur maken zonder Excel](https://factuurling.nl/factuur-maken-zonder-excel.html)
+- [Factuur maken zonder Word](https://factuurling.nl/factuur-maken-zonder-word.html)
+- [Factuur maken zonder registratie](https://factuurling.nl/factuur-maken-zonder-registratie.html)
+- [KOR-calculator](https://factuurling.nl/kor-calculator.html)
+
+## Let op
+Factuurling is een documenttool en geeft geen fiscaal, juridisch of financieel advies.

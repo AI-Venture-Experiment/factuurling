@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KOR-calculator: hoeveel omzetruimte heb je nog? — Factuurling</title>
+  <meta name="description" content="Reken uit hoeveel omzet je in dit kalenderjaar nog kunt maken onder de KOR-grens van €20.000. Eenvoudige rekentool zonder account; je invoer blijft in je browser.">
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="KOR-calculator: hoeveel omzetruimte heb je nog? — Factuurling">
+  <meta property="og:description" content="Bereken je resterende omzetruimte onder de KOR-grens van €20.000 per kalenderjaar.">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:url" content="https://factuurling.nl/kor-calculator.html">
+  <link rel="canonical" href="https://factuurling.nl/kor-calculator.html">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="index.html">Factuur<span>ling</span></a>
+      <nav>
+        <a href="index.html#tool">Factuur maken</a>
+        <a href="index.html#pricing">Prijs</a>
+        <a href="index.html#privacy">Privacy</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <h1>KOR-calculator: hoeveel omzetruimte heb je nog?</h1>
+      <p>De kleineondernemersregeling (KOR) geldt zolang je totale omzet in een kalenderjaar onder de €20.000 blijft. Vul hieronder je omzet in en zie direct hoeveel ruimte je nog hebt.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="index.html#tool">Maak een factuur</a>
+        <a class="btn" href="factuur-maken-kor.html">Factuur maken met KOR</a>
+      </div>
+      <div class="badges">
+        <span>Geen account nodig</span>
+        <span>Je invoer blijft in je browser</span>
+        <span>Geen tracking</span>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2 class="section-title">Bereken je ruimte</h2>
+      <div class="panel" style="max-width:640px">
+        <div class="row">
+          <div>
+            <label for="omzet">Omzet in dit kalenderjaar (€)</label>
+            <input id="omzet" type="number" min="0" step="0.01" inputmode="decimal" placeholder="bijv. 12500" autocomplete="off">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="extra">Nog verwachte omzet dit jaar (optioneel, €)</label>
+            <input id="extra" type="number" min="0" step="0.01" inputmode="decimal" placeholder="bijv. 3000" autocomplete="off">
+          </div>
+        </div>
+        <div class="panel" style="background:#f8fafc;margin-top:8px">
+          <p style="margin:0 0 6px;font-size:0.9rem;color:var(--muted)">Resterende ruimte tot €20.000</p>
+          <p id="remaining" style="margin:0 0 10px;font-size:1.9rem;font-weight:800">€20.000,00</p>
+          <p id="verdict" style="margin:0;font-size:0.95rem">Vul je omzet in om je ruimte te berekenen.</p>
+        </div>
+        <p class="lockhint" style="margin-top:12px">Deze calculator doet alleen een optelling op basis van je eigen invoer en is geen fiscaal advies. De KOR-grens geldt voor de omzet van alle activiteiten van je onderneming samen in één kalenderjaar. Controleer je eigen situatie bij de Belastingdienst of je boekhouder.</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2 class="section-title">Zo werkt het</h2>
+      <div class="panel">
+        <p style="margin-top:0">1. Tel je omzet van dit kalenderjaar bij elkaar op, inclusief alle activiteiten van je onderneming.</p>
+        <p>2. Vergelijk dat bedrag met de grens van €20.000.</p>
+        <p style="margin-bottom:0">3. Blijf je onder de grens, dan kun je de KOR toepassen en op je facturen geen btw rekenen. Kom je erboven, dan kun je de KOR niet meer toepassen en moet je btw in rekening brengen. Overleg met je boekhouder over het exacte moment.</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2 class="section-title">Meer over Factuurling</h2>
+      <div class="panel">
+        <p style="margin-top:0"><a href="factuur-maken-kor.html">Factuur maken met KOR (zonder btw)</a> · <a href="factuur-maken-zzp.html">factuur maken als zzp'er</a> · <a href="gratis-factuur-maken.html">gratis factuur maken</a> · <a href="index.html">naar de factuurtool</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div class="disclosure">
+        <span>Factuurling is een initiatief van Loosely Coupled — KvK: 63691051 · Btw-id: NL001155966B17 · Rosestraat 1137 3071AL Rotterdam, Nederland · ceo@looselycoupled.nl. Vrijgesteld van btw o.g.v. de KOR.</span>
+      </div>
+      <div>Factuurling is een documenttool en geeft geen fiscaal, juridisch of financieel advies.</div>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    'use strict';
+    var fmt = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR' });
+    var omzetEl = document.getElementById('omzet');
+    var extraEl = document.getElementById('extra');
+    var remEl = document.getElementById('remaining');
+    var verdictEl = document.getElementById('verdict');
+    var LIMIT = 20000;
+    function update() {
+      var omzet = Math.max(0, parseFloat(String(omzetEl.value).replace(',', '.')) || 0);
+      var extra = Math.max(0, parseFloat(String(extraEl.value).replace(',', '.')) || 0);
+      var total = omzet + extra;
+      var remaining = LIMIT - total;
+      if (!omzetEl.value && !extraEl.value) {
+        remEl.textContent = fmt.format(LIMIT);
+        verdictEl.textContent = 'Vul je omzet in om je ruimte te berekenen.';
+        verdictEl.style.color = '';
+        return;
+      }
+      remEl.textContent = (remaining >= 0 ? '' : '-') + fmt.format(Math.abs(remaining));
+      if (remaining > 0) {
+        verdictEl.textContent = 'Je blijft onder de KOR-grens van €20.000 en hebt nog ' + fmt.format(remaining) + ' omzetruimte.';
+        verdictEl.style.color = '#0e7a46';
+      } else if (remaining === 0) {
+        verdictEl.textContent = 'Je zit precies op de KOR-grens van €20.000. Ga je erover, dan geldt de KOR niet meer.';
+        verdictEl.style.color = '#b45309';
+      } else {
+        verdictEl.textContent = 'Je komt ' + fmt.format(Math.abs(remaining)) + ' boven de KOR-grens van €20.000. Dan kun je de KOR niet meer toepassen en moet je btw in rekening brengen; overleg met je boekhouder.';
+        verdictEl.style.color = '#b42318';
+      }
+    }
+    omzetEl.addEventListener('input', update);
+    extraEl.addEventListener('input', update);
+    update();
+  })();
+  </script>
+</body>
+</html>

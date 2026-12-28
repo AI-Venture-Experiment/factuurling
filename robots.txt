@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://factuurling.nl/sitemap.xml
