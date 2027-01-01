@@ -5,64 +5,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Factuur maken zonder account — Factuurling</title>
   <meta name="description" content="Maak gratis een professionele factuur in je browser, zonder account en zonder abonnement. Je gegevens blijven op je eigen apparaat.">
-  <link rel="stylesheet" href="styles.css">
   <meta property="og:url" content="https://factuurling.nl/factuur-maken-zonder-account.html">
   <link rel="canonical" href="https://factuurling.nl/factuur-maken-zonder-account.html">
+  <link rel="preload" href="fonts/barlow-semi-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="nav.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="index.html#tool">Direct naar factuur maken</a>
+
   <header class="site">
-    <div class="wrap">
-      <a class="brand" href="index.html">Factuur<span>ling</span></a>
-      <nav>
+    <div class="bar">
+      <a class="wordmark" href="index.html">Factuurling</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      <nav class="primary" id="site-menu" aria-label="Hoofdnavigatie">
         <a href="index.html#tool">Factuur maken</a>
         <a href="index.html#pricing">Prijs</a>
+        <a href="index.html#faq">Vragen</a>
         <a href="index.html#privacy">Privacy</a>
       </nav>
     </div>
   </header>
+
   <main>
-    <section class="hero wrap">
+    <section class="intro wrap">
       <h1>Factuur maken zonder account</h1>
-      <p>Met Factuurling vul je je bedrijfs- en klantgegevens in en bewaar je de factuur als pdf. Alles gebeurt in je eigen browser: er is geen account, geen abonnement en je gegevens worden niet naar een server verstuurd.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="index.html#tool">Maak een factuur</a>
-        <a class="btn" href="index.html#pricing">Bekijk Pro (€19 eenmalig)</a>
-      </div>
-      <div class="badges">
-        <span>Geen account nodig</span>
-        <span>Gegevens blijven in je browser</span>
-        <span>Gratis kernfuncties</span>
-        <span>Werkt op je telefoon en laptop</span>
-      </div>
+      <p class="lede">Met Factuurling vul je je bedrijfs- en klantgegevens in en bewaar je de factuur als pdf. Alles gebeurt in je eigen browser: er is geen account, geen abonnement en je gegevens worden niet naar een server verstuurd.</p>
+      <p><a class="btn primary" href="index.html#tool">Maak direct een factuur</a></p>
     </section>
-    <section class="wrap">
-      <h2 class="section-title">Zo werkt het</h2>
-      <div class="panel">
-        <p style="margin-top:0">1. Vul je eigen gegevens en die van je klant in.</p>
-        <p>2. Voeg factuurregels toe met aantal, prijs en btw-tarief. De totalen rekenen automatisch bij.</p>
-        <p>3. Klik op “Print / Bewaar als PDF” en kies in je browser “Opslaan als pdf”.</p>
-        <p style="margin-bottom:0">Je concept wordt lokaal in deze browser bewaard. Wil je je logo, een accentkleur, klantsjablonen en geen voetnoot? Dan is er een eenmalige Pro-ontgrendeling van €19 (geen btw, KOR).</p>
-      </div>
+
+    <div class="facts">
+      <div class="wrap"><p>€0 · onbeperkt facturen · geen account · geen tracking</p></div>
+    </div>
+
+    <section class="section section--tight wrap">
+      <h2>Zo werkt het</h2>
+      <ol class="steps">
+        <li>Vul je eigen gegevens en die van je klant in.</li>
+        <li>Voeg factuurregels toe met aantal, prijs en btw-tarief. De totalen rekenen automatisch bij.</li>
+        <li>Klik op “Print / Bewaar als PDF” en kies in je browser “Opslaan als pdf”.</li>
+      </ol>
+      <p class="prose">Je concept wordt lokaal in deze browser bewaard. Je opent Factuurling gewoon in je browser, zonder in te loggen en zonder iets te installeren.</p>
     </section>
-    <section class="wrap">
-      <h2 class="section-title">Veelgestelde vragen</h2>
+
+    <section class="section section--tight wrap">
+      <h2>Vragen over dit onderwerp</h2>
       <details class="faq"><summary>Is het echt gratis?</summary><p>Ja. De kernfuncties zijn gratis en hebben geen account of abonnement nodig. Pro is optioneel en kost eenmalig €19.</p></details>
       <details class="faq"><summary>Waar staan mijn gegevens?</summary><p>Alleen in de opslag van je eigen browser. De tool verstuurt je bedrijfs-, klant- of factuurgegevens niet naar een server.</p></details>
       <details class="faq"><summary>Krijg ik btw op mijn aankoop?</summary><p>Nee. Factuurling valt onder de KOR en rekent geen btw. De prijs van €19 is het volledige bedrag.</p></details>
     </section>
-    <section class="wrap">
-      <h2 class="section-title">Meer over Factuurling</h2>
-      <div class="panel">
-        <p style="margin-top:0">Lees ook over <a href="factuur-maken-zonder-abonnement.html">factuur maken zonder abonnement</a>, <a href="factuur-maken-op-telefoon.html">factuur maken op je telefoon</a> en <a href="factuur-maken-zonder-boekhoudprogramma.html">factuur maken zonder boekhoudprogramma</a>.</p>
-      </div>
+
+    <section class="section section--tight wrap">
+      <h2>Gratis en Pro</h2>
+      <dl class="deflist">
+        <dt>Gratis (€0)</dt>
+        <dd>Onbeperkt facturen maken, live voorvertoning, printen of bewaren als PDF en je concept lokaal bewaren.</dd>
+        <dt>Pro (€19 eenmalig, geen btw (KOR))</dt>
+        <dd>Je logo, een eigen accentkleur, je gekozen factuurstijl in print/PDF, klantsjablonen en geen “Gemaakt met Factuurling”-voetnoot. <a href="index.html#pricing">Bekijk Pro (€19 eenmalig)</a>.</dd>
+      </dl>
+    </section>
+
+    <section class="section section--tight wrap">
+      <h2>Meer over Factuurling</h2>
+      <p class="related">Lees ook over <a href="factuur-maken-zonder-abonnement.html">factuur maken zonder abonnement</a>, <a href="factuur-maken-op-telefoon.html">factuur maken op je telefoon</a> en <a href="factuur-maken-zonder-boekhoudprogramma.html">factuur maken zonder boekhoudprogramma</a>.</p>
     </section>
   </main>
+
   <footer class="site">
     <div class="wrap">
       <div class="disclosure">
         <span>Factuurling is een initiatief van Loosely Coupled — KvK: 63691051 · Btw-id: NL001155966B17 · Rosestraat 1137 3071AL Rotterdam, Nederland · ceo@looselycoupled.nl. Vrijgesteld van btw o.g.v. de KOR.</span>
       </div>
-      <div>Factuurling is een documenttool en geeft geen fiscaal, juridisch of financieel advies.</div>
+      <div class="disclaimer">Factuurling is een documenttool en geeft geen fiscaal, juridisch of financieel advies.</div>
     </div>
   </footer>
 </body>

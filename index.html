@@ -17,224 +17,327 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Waar worden mijn gegevens opgeslagen?","acceptedAnswer":{"@type":"Answer","text":"Alleen in de opslag van je eigen browser. De pagina verstuurt geen bedrijfs-, klant- of factuurgegevens naar een server."}},{"@type":"Question","name":"Heb ik een account of abonnement nodig?","acceptedAnswer":{"@type":"Answer","text":"Nee. De gratis versie werkt direct. Pro is een eenmalige betaling van €19 zonder terugkerende kosten."}},{"@type":"Question","name":"Kan ik facturen als PDF bewaren?","acceptedAnswer":{"@type":"Answer","text":"Ja. Klik op Print / Bewaar als PDF en kies in het printvenster Opslaan als PDF."}},{"@type":"Question","name":"Krijg ik btw op mijn aankoop?","acceptedAnswer":{"@type":"Answer","text":"Nee. Factuurling valt onder de KOR en rekent geen btw. De prijs van €19 is het volledige bedrag."}}]}
   </script>
+  <link rel="preload" href="fonts/barlow-semi-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="nav.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#tool">Direct naar factuur maken</a>
+
   <header class="site">
-    <div class="wrap">
-      <a class="brand" href="#">Factuur<span>ling</span></a>
-      <nav>
+    <div class="bar">
+      <a class="wordmark" href="index.html">Factuurling</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      <nav class="primary" id="site-menu" aria-label="Hoofdnavigatie">
         <a href="#tool">Factuur maken</a>
         <a href="#pricing">Prijs</a>
         <a href="#faq">Vragen</a>
         <a href="#privacy">Privacy</a>
-        <span id="licenseBadge">Pro actief</span>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero wrap">
-      <h1>Facturen maken zonder account, zonder abonnement.</h1>
-      <p>Vul je gegevens in, bekijk de factuur live en bewaar hem als PDF. Alles gebeurt in je eigen browser: je bedrijfs- en klantgegevens worden nergens naartoe verstuurd.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="#tool">Maak een factuur</a>
-        <a class="btn" href="#pricing">Bekijk Pro (€19 eenmalig)</a>
-      </div>
-      <div class="badges">
-        <span>Geen account nodig</span>
-        <span>Geen data naar een server</span>
-        <span>Werkt offline na laden</span>
-        <span>Gratis kernfuncties</span>
-      </div>
+    <section class="intro wrap">
+      <h1>Maak je factuur. Geen account, geen abonnement.</h1>
+      <p class="lede">Onbeperkt gratis facturen, een live voorvertoning en print/PDF. Je gegevens blijven lokaal in je browser.</p>
+      <p class="intro-pro"><a href="#pricing">Pro: €19 eenmalig</a></p>
     </section>
 
-    <section id="tool" class="wrap">
-      <h2 class="section-title">Factuur maken</h2>
-      <div class="app-grid">
-        <div class="panel" id="formPanel">
-          <fieldset>
-            <h3>Jouw gegevens</h3>
-            <div class="row">
-              <div><label for="bizName">Bedrijfs- of handelsnaam</label><input id="bizName" autocomplete="organization"></div>
-            </div>
-            <div class="row">
-              <div><label for="bizAddress">Adres</label><textarea id="bizAddress" rows="2" autocomplete="street-address"></textarea></div>
-            </div>
-            <div class="row two">
-              <div><label for="bizEmail">E-mail</label><input id="bizEmail" type="email" autocomplete="email"></div>
-              <div><label for="bizPhone">Telefoon (optioneel)</label><input id="bizPhone" autocomplete="tel"></div>
-            </div>
-            <div class="row two">
-              <div><label for="bizKvk">KvK-nummer</label><input id="bizKvk"></div>
-              <div><label for="bizBtw">Btw-id (optioneel)</label><input id="bizBtw"></div>
-            </div>
-            <div class="row">
-              <div><label for="bankAccount">IBAN voor betaling (optioneel)</label><input id="bankAccount" placeholder="NL.."></div>
-            </div>
-            <div class="row">
-              <div><label for="logoInput">Logo (Pro-voorbeeld, gratis proberen)</label><input id="logoInput" type="file" accept="image/png,image/jpeg,image/svg+xml"></div>
-            </div>
-            <div class="row two">
-              <div><label for="accentColor">Accentkleur (Pro-voorbeeld, gratis proberen)</label><input id="accentColor" type="color" value="#1f5eff"></div>
-              <div><label for="invoiceTemplate">Factuurstijl (Pro-voorbeeld, gratis proberen)</label>
-                <select id="invoiceTemplate">
-                  <option value="modern">Modern (standaard)</option>
-                  <option value="minimal">Minimalistisch</option>
-                  <option value="bold">Vet / opvallend</option>
-                  <option value="classic">Klassiek</option>
-                </select>
-              </div>
-            </div>
-            <p class="lockhint" id="proHint">Logo, accentkleur en factuurstijl zie je direct in de voorvertoning. Klantsjablonen, printen zonder voetnoot en je gekozen stijl in de PDF zijn Pro-functies. <a id="openProFromHint">Ontgrendel Pro</a></p>
-          </fieldset>
+    <section id="tool" class="section section--tight" aria-label="Factuurtool">
+      <div class="readiness" id="readiness" data-state="start">
+        <div class="bar">
+          <p id="readyText"><strong>Begin met je gegevens</strong> · Je kunt daarna direct printen of als PDF bewaren.</p>
+          <button class="btn primary ready-toggle" id="previewToggle" type="button" aria-expanded="false" aria-controls="previewCol">Bekijk voorbeeld</button>
+          <span class="sr-only" id="readyLive" role="status" aria-live="polite"></span>
+        </div>
+      </div>
 
-          <fieldset>
-            <h3>Klant</h3>
-            <div class="row">
-              <div><label for="clientName">Naam klant</label><input id="clientName" autocomplete="off"></div>
-            </div>
-            <div class="row">
-              <div><label for="clientAddress">Adres</label><textarea id="clientAddress" rows="2"></textarea></div>
-            </div>
-            <div class="row two">
-              <div><label for="clientEmail">E-mail klant (optioneel)</label><input id="clientEmail" type="email"></div>
-              <div class="pro-only"><label for="clientTemplate">Klantsjabloon (Pro)</label>
-                <div style="display:flex;gap:6px">
+      <div class="wrap">
+        <div class="builder">
+          <div class="form-col" id="formPanel">
+
+            <section class="group" aria-labelledby="grp-biz">
+              <h2 class="group-heading" id="grp-biz">Jouw gegevens</h2>
+              <div class="field">
+                <label for="bizName">Bedrijfs- of handelsnaam</label>
+                <input id="bizName" type="text" autocomplete="organization">
+              </div>
+              <div class="field">
+                <label for="bizAddress">Adres</label>
+                <textarea id="bizAddress" rows="2" autocomplete="street-address"></textarea>
+              </div>
+              <div class="row two">
+                <div class="field">
+                  <label for="bizEmail">E-mail</label>
+                  <input id="bizEmail" type="email" autocomplete="email">
+                </div>
+                <div class="field">
+                  <label for="bizPhone">Telefoon (optioneel)</label>
+                  <input id="bizPhone" type="tel" autocomplete="tel">
+                </div>
+              </div>
+              <div class="row two">
+                <div class="field">
+                  <label for="bizKvk">KvK-nummer</label>
+                  <input id="bizKvk" type="text">
+                </div>
+                <div class="field">
+                  <label for="bizBtw">Btw-id (optioneel)</label>
+                  <input id="bizBtw" type="text">
+                </div>
+              </div>
+              <div class="field">
+                <label for="bankAccount">IBAN voor betaling (optioneel)</label>
+                <input id="bankAccount" type="text" placeholder="NL00 BANK 0123 4567 89">
+              </div>
+              <details class="pro-group" id="proControls">
+                <summary>Logo, accentkleur en factuurstijl (Pro-voorbeeld)</summary>
+                <div class="field">
+                  <label for="logoInput">Logo (Pro-voorbeeld, gratis proberen)</label>
+                  <input id="logoInput" type="file" accept="image/png,image/jpeg,image/svg+xml">
+                  <p class="hint">Kies een afbeelding tot 400 KB. Je logo wordt alleen in je browser bewaard.</p>
+                </div>
+                <div class="row two">
+                  <div class="field">
+                    <label for="accentColor">Accentkleur (Pro-voorbeeld, gratis proberen)</label>
+                    <input id="accentColor" type="color" value="#173F8A">
+                  </div>
+                </div>
+
+                <div class="style-select-wrap">
+                  <fieldset class="style-options" aria-labelledby="styleLegend">
+                    <legend class="group-heading" id="styleLegend">Factuurstijl</legend>
+                    <label class="style-opt">
+                      <input type="radio" name="invoiceStyle" id="tplModern" value="modern" checked>
+                      <span class="style-card">
+                        <span class="style-dot" aria-hidden="true"></span>
+                        <span class="style-name">Modern (standaard)</span>
+                        <span class="style-desc">Heldere kop, dunne regellijnen, accentkleur.</span>
+                        <span class="style-picked">Gekozen</span>
+                      </span>
+                    </label>
+                    <label class="style-opt">
+                      <input type="radio" name="invoiceStyle" id="tplMinimal" value="minimal">
+                      <span class="style-card">
+                        <span class="style-dot" aria-hidden="true"></span>
+                        <span class="style-name">Minimalistisch</span>
+                        <span class="style-desc">Kleine factuurkop, meer wit, haarlijnen.</span>
+                        <span class="style-picked">Gekozen</span>
+                      </span>
+                    </label>
+                    <label class="style-opt">
+                      <input type="radio" name="invoiceStyle" id="tplBold" value="bold">
+                      <span class="style-card">
+                        <span class="style-dot" aria-hidden="true"></span>
+                        <span class="style-name">Vet / opvallend</span>
+                        <span class="style-desc">Grote kop, accentband, stevige totalen.</span>
+                        <span class="style-picked">Gekozen</span>
+                      </span>
+                    </label>
+                    <label class="style-opt">
+                      <input type="radio" name="invoiceStyle" id="tplClassic" value="classic">
+                      <span class="style-card">
+                        <span class="style-dot" aria-hidden="true"></span>
+                        <span class="style-name">Klassiek</span>
+                        <span class="style-desc">Georgia, dubbele boven- en onderrand, traditionele totalenbox.</span>
+                        <span class="style-picked">Gekozen</span>
+                      </span>
+                    </label>
+                  </fieldset>
+                  <div class="select-field">
+                    <label for="invoiceTemplate">Factuurstijl</label>
+                    <select id="invoiceTemplate">
+                      <option value="modern">Modern (standaard)</option>
+                      <option value="minimal">Minimalistisch</option>
+                      <option value="bold">Vet / opvallend</option>
+                      <option value="classic">Klassiek</option>
+                    </select>
+                  </div>
+                </div>
+
+                <p class="hint" id="proHint">Logo, accentkleur en factuurstijl zie je direct in de voorvertoning. Klantsjablonen, printen zonder voetnoot en je gekozen stijl in de PDF zijn Pro-functies. <button type="button" class="text-link-button" id="openProFromHint">Ontgrendel Pro</button></p>
+              </details>
+            </section>
+
+            <section class="group" aria-labelledby="grp-client">
+              <h2 class="group-heading" id="grp-client">Klant</h2>
+              <div class="field">
+                <label for="clientName">Naam klant</label>
+                <input id="clientName" type="text" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="clientAddress">Adres</label>
+                <textarea id="clientAddress" rows="2"></textarea>
+              </div>
+              <div class="field">
+                <label for="clientEmail">E-mail klant (optioneel)</label>
+                <input id="clientEmail" type="email">
+              </div>
+              <div class="field pro-only">
+                <label for="clientTemplate">Klantsjabloon (Pro)</label>
+                <div class="save-row">
                   <select id="clientTemplate"><option value="">— kies —</option></select>
-                  <button class="btn small" id="saveClientBtn" type="button">Bewaar</button>
+                  <button class="btn secondary small" id="saveClientBtn" type="button">Bewaar</button>
+                </div>
+                <p class="hint">Bewaar klantgegevens lokaal in deze browser en kies ze later opnieuw.</p>
+              </div>
+            </section>
+
+            <section class="group" aria-labelledby="grp-invoice">
+              <h2 class="group-heading" id="grp-invoice">Factuur</h2>
+              <div class="row three">
+                <div class="field">
+                  <label for="invNumber">Factuurnummer</label>
+                  <input id="invNumber" type="text">
+                </div>
+                <div class="field">
+                  <label for="invDate">Factuurdatum</label>
+                  <input id="invDate" type="date">
+                </div>
+                <div class="field">
+                  <label for="dueDate">Vervaldatum</label>
+                  <input id="dueDate" type="date">
+                </div>
+              </div>
+              <p class="group-heading" id="itemsLabel">Regels</p>
+              <div class="items" id="items" role="group" aria-labelledby="itemsLabel"></div>
+              <p class="items-total">Totaal van de regels (incl. btw): <span class="figure" id="itemsRunningTotal">€0,00</span></p>
+              <button class="btn secondary small" id="addItemBtn" type="button">+ Regel toevoegen</button>
+            </section>
+
+            <section class="group" aria-labelledby="grp-notes">
+              <h2 class="group-heading" id="grp-notes">Notities en voetnoot</h2>
+              <div class="field">
+                <label for="notes">Notities / betaalinstructie</label>
+                <textarea id="notes" rows="3"></textarea>
+              </div>
+              <div class="field pro-only">
+                <label class="check" for="hideBranding">
+                  <input type="checkbox" id="hideBranding">
+                  <span>Verberg "Gemaakt met Factuurling" op de factuur (Pro)</span>
+                </label>
+              </div>
+            </section>
+
+            <section class="group" aria-labelledby="grp-actions">
+              <h2 class="group-heading" id="grp-actions">Acties</h2>
+              <div class="actions">
+                <button class="btn primary" id="printBtn" type="button">Print / Bewaar als PDF</button>
+                <button class="btn secondary" id="newBtn" type="button">Nieuwe factuur</button>
+                <button class="btn secondary" id="proBtn" type="button">Pro ontgrendelen</button>
+              </div>
+              <p class="autosave"><span class="pro-active-label" id="licenseBadge" hidden>Pro actief</span> Concept lokaal in deze browser bewaard.</p>
+              <p class="hint">Factuurling is een documenttool en geeft geen fiscaal, juridisch of financieel advies; controleer je eigen factuurgegevens en verplichtingen.</p>
+            </section>
+          </div>
+
+          <div class="preview-col" id="previewCol">
+            <div class="preview-head">
+              <h2 class="preview-heading" id="previewTitle">Factuurvoorbeeld</h2>
+              <button type="button" class="btn secondary preview-close" id="previewClose">Sluit voorbeeld</button>
+            </div>
+            <p class="preview-note" id="previewNote">Gratis print/PDF gebruikt Modern zonder logo en met “Gemaakt met Factuurling”. Met Pro (€19 eenmalig) print je je gekozen logo, accentkleur en stijl.</p>
+            <div class="preview-scroll" tabindex="0" role="region" aria-label="Factuurvoorbeeld — horizontaal scrollen voor het hele document">
+              <div id="invoicePreview" data-template="modern">
+                <div class="inv-top">
+                  <div class="inv-biz">
+                    <strong id="pBizName">Jouw bedrijfsnaam</strong>
+                    <div class="muted" id="pBizAddress"></div>
+                    <div class="muted" id="pBizKvk"></div>
+                    <div class="muted" id="pBizBtw"></div>
+                    <div class="muted" id="pBizContact"></div>
+                  </div>
+                  <div class="inv-meta">
+                    <h2>Factuur</h2>
+                    <div><strong id="pInvNumber">—</strong></div>
+                    <div class="muted">Datum: <span id="pInvDate">—</span></div>
+                    <div class="muted">Vervalt: <span id="pDueDate">—</span></div>
+                  </div>
+                </div>
+                <div class="inv-parties">
+                  <div>
+                    <div class="inv-label">Factuur aan</div>
+                    <strong id="pClientName">Klantnaam</strong>
+                    <div class="muted" id="pClientAddress"></div>
+                    <div class="muted" id="pClientEmail"></div>
+                  </div>
+                </div>
+                <table class="inv-items">
+                  <thead><tr><th>Omschrijving</th><th class="num">Aantal</th><th class="num">Prijs</th><th class="num">Btw</th><th class="num">Bedrag</th></tr></thead>
+                  <tbody id="pItems"></tbody>
+                </table>
+                <div class="inv-totals">
+                  <div class="trow"><span>Subtotaal</span><span id="pSubtotal">€0,00</span></div>
+                  <div class="trow"><span>Btw</span><span id="pVat">€0,00</span></div>
+                  <div class="trow total"><span>Totaal</span><span id="pTotal">€0,00</span></div>
+                </div>
+                <div class="inv-notes" id="pNotes"></div>
+                <div class="inv-footer" id="pFooter">
+                  <span id="pFooterBiz">Factuurling</span>
+                  <span>Gemaakt met Factuurling</span>
                 </div>
               </div>
             </div>
-          </fieldset>
-
-          <fieldset>
-            <h3>Factuur</h3>
-            <div class="row three">
-              <div><label for="invNumber">Factuurnummer</label><input id="invNumber"></div>
-              <div><label for="invDate">Factuurdatum</label><input id="invDate" type="date"></div>
-              <div><label for="dueDate">Vervaldatum</label><input id="dueDate" type="date"></div>
-            </div>
-            <label>Regels</label>
-            <div class="items" id="items"></div>
-            <button class="btn small" id="addItemBtn" type="button">+ Regel toevoegen</button>
-          </fieldset>
-
-          <fieldset>
-            <div class="row">
-              <div><label for="notes">Notities / betaalinstructie</label><textarea id="notes" rows="3"></textarea></div>
-            </div>
-            <div class="row pro-only">
-              <label><input type="checkbox" id="hideBranding" style="width:auto;margin-right:6px"> Verberg "Gemaakt met Factuurling" op de factuur (Pro)</label>
-            </div>
-          </fieldset>
-
-          <div class="actions">
-            <button class="btn primary" id="printBtn" type="button">Print / Bewaar als PDF</button>
-            <button class="btn" id="newBtn" type="button">Nieuwe factuur</button>
-            <button class="btn" id="proBtn" type="button">Pro ontgrendelen</button>
-          </div>
-        </div>
-
-        <div class="preview-shell">
-          <p class="preview-note">Pro-voorbeeld: logo, accentkleur en factuurstijl werken direct in de voorvertoning. In een gratis print/PDF staat de voetnoot “Gemaakt met Factuurling” en gebruiken we de standaardstijl zonder logo. Met Pro (€19) print je precies zoals hierboven.</p>
-          <div id="invoicePreview" aria-label="Factuurvoorvertoning">
-            <div class="inv-top">
-              <div class="inv-biz">
-                <img id="pLogo" class="logo" alt="" style="display:none">
-                <strong id="pBizName">Jouw bedrijfsnaam</strong>
-                <div class="muted" id="pBizAddress"></div>
-                <div class="muted" id="pBizKvk"></div>
-                <div class="muted" id="pBizBtw"></div>
-                <div class="muted" id="pBizContact"></div>
-              </div>
-              <div class="inv-meta">
-                <h2>Factuur</h2>
-                <div><strong id="pInvNumber">—</strong></div>
-                <div class="muted">Datum: <span id="pInvDate">—</span></div>
-                <div class="muted">Vervalt: <span id="pDueDate">—</span></div>
-              </div>
-            </div>
-            <div class="inv-parties">
-              <div>
-                <div class="inv-label">Factuur aan</div>
-                <strong id="pClientName">Klantnaam</strong>
-                <div class="muted" id="pClientAddress"></div>
-                <div class="muted" id="pClientEmail"></div>
-              </div>
-            </div>
-            <table class="inv-items">
-              <thead><tr><th>Omschrijving</th><th class="num">Aantal</th><th class="num">Prijs</th><th class="num">Btw</th><th class="num">Bedrag</th></tr></thead>
-              <tbody id="pItems"></tbody>
-            </table>
-            <div class="inv-totals">
-              <div class="trow"><span>Subtotaal</span><span id="pSubtotal">€0,00</span></div>
-              <div class="trow"><span>Btw</span><span id="pVat">€0,00</span></div>
-              <div class="trow total"><span>Totaal</span><span id="pTotal">€0,00</span></div>
-            </div>
-            <div class="inv-notes" id="pNotes"></div>
-            <div class="inv-footer" id="pFooter">
-              <span id="pFooterBiz">Factuurling</span>
-              <span>Gemaakt met Factuurling</span>
-            </div>
           </div>
         </div>
       </div>
-      <p class="lockhint" style="margin-top:10px">Je concept wordt automatisch in deze browser bewaard. Factuurling is een documenttool en geeft geen fiscaal, juridisch of financieel advies; controleer je eigen factuurgegevens en verplichtingen.</p>
     </section>
 
-    <section id="pricing" class="wrap">
-      <h2 class="section-title">Prijs</h2>
-      <div class="pricing-grid">
-        <div class="price-card">
+    <section id="pricing" class="section wrap">
+      <h2>Prijs</h2>
+      <div class="plans">
+        <div class="plan">
           <h3>Gratis</h3>
-          <div class="price">€0</div>
-          <div class="sub">Voor altijd, geen account.</div>
+          <p class="price">€0</p>
+          <p class="sub">Voor altijd, geen account.</p>
           <ul>
             <li>Onbeperkt facturen maken</li>
             <li>Live voorvertoning</li>
             <li>Printen of bewaren als PDF</li>
             <li>Concept lokaal bewaren</li>
           </ul>
-          <a class="btn" href="#tool">Aan de slag</a>
+          <a class="btn secondary" href="#tool">Aan de slag</a>
         </div>
-        <div class="price-card featured">
+        <div class="plan pro">
           <h3>Pro</h3>
-          <div class="price">€19</div>
-          <div class="sub">Eenmalig, geen abonnement. Geen btw (KOR).</div>
+          <p class="price">€19</p>
+          <p class="sub">Eenmalig, geen abonnement. Geen btw (KOR).</p>
           <ul>
             <li>Alles uit Gratis</li>
             <li>Je logo op de factuur</li>
             <li>Eigen accentkleur</li>
-            <li>4 factuurstijlen (modern, minimalistisch, vet, klassiek)</li>
+            <li>Je gekozen factuurstijl in print/PDF (modern, minimalistisch, vet, klassiek)</li>
+            <li>Geen “Gemaakt met Factuurling”-voetnoot</li>
             <li>Klantsjablonen bewaren</li>
-            <li>Geen Factuurling-voetnoot</li>
             <li>Eenmalige betaling, geen terugkerende kosten</li>
           </ul>
           <a class="btn primary" id="buyBtn" href="mailto:hallo@factuurling.nl?subject=Pro%20bestellen%20Factuurling%20%E2%82%AC19">Pro kopen — €19 per e-mail</a>
-          <p class="sub" style="margin-top:10px">Mail je bestelling naar hallo@factuurling.nl. Je ontvangt binnen 1 werkdag een betaallink en daarna je unieke Pro-sleutel per e-mail. Vragen? Mail hallo@factuurling.nl. Geen btw (KOR).</p>
+          <p class="sub" style="margin-top:12px">Mail je bestelling naar hallo@factuurling.nl. Je ontvangt binnen 1 werkdag een betaallink en daarna je unieke Pro-sleutel per e-mail. Vragen? Mail hallo@factuurling.nl. Geen btw (KOR).</p>
         </div>
       </div>
     </section>
 
-    <section id="faq" class="wrap">
-      <h2 class="section-title">Veelgestelde vragen</h2>
+    <section id="faq" class="section wrap">
+      <h2>Veelgestelde vragen</h2>
       <details class="faq"><summary>Waar worden mijn gegevens opgeslagen?</summary><p>Alleen in de opslag van je eigen browser. De pagina verstuurt geen bedrijfs-, klant- of factuurgegevens naar een server.</p></details>
       <details class="faq"><summary>Heb ik een account of abonnement nodig?</summary><p>Nee. De gratis versie werkt direct. Pro is een eenmalige betaling van €19 zonder terugkerende kosten.</p></details>
       <details class="faq"><summary>Kan ik facturen als PDF bewaren?</summary><p>Ja. Klik op "Print / Bewaar als PDF" en kies in het printvenster "Opslaan als PDF".</p></details>
       <details class="faq"><summary>Krijg ik btw op mijn aankoop?</summary><p>Nee. Factuurling valt onder de KOR en rekent geen btw. De prijs van €19 is het volledige bedrag.</p></details>
     </section>
 
-    <section id="privacy" class="wrap">
-      <h2 class="section-title">Privacy</h2>
-      <div class="panel">
-        <p style="margin-top:0">Factuurling werkt volledig in je browser. Je ingevulde gegevens worden lokaal opgeslagen (localStorage) zodat je verder kunt waar je gebleven was. Er zijn geen analytics, trackingcookies of externe requests bij het gebruik van de tool.</p>
+    <section id="privacy" class="section wrap">
+      <h2>Privacy</h2>
+      <div class="callout">
+        <p>Factuurling werkt volledig in je browser. Je ingevulde gegevens worden lokaal opgeslagen (localStorage) zodat je verder kunt waar je gebleven was. Er zijn geen analytics, trackingcookies of externe requests bij het gebruik van de tool.</p>
         <p>Deze website draait op factuurling.nl (gehost via GitHub Pages). Bij het laden kan GitHub technische gegevens zoals je IP-adres verwerken volgens hun eigen beleid.</p>
-        <p style="margin-bottom:0">Factuurling is een documenttool en geeft geen fiscaal, juridisch of financieel advies. Controleer altijd zelf of je factuur aan de geldende eisen voldoet.</p>
+        <p>Factuurling is een documenttool en geeft geen fiscaal, juridisch of financieel advies. Controleer altijd zelf of je factuur aan de geldende eisen voldoet.</p>
       </div>
     </section>
-    <section class="wrap" aria-label="Meer pagina's">
-      <p style="font-size:0.9rem">Meer lezen: <a href="factuur-maken-zonder-account.html">zonder account</a> · <a href="factuur-maken-zonder-abonnement.html">zonder abonnement</a> · <a href="factuur-maken-op-telefoon.html">op je telefoon</a> · <a href="factuur-maken-zonder-boekhoudprogramma.html">zonder boekhoudprogramma</a> · <a href="factuur-maken-zonder-excel.html">zonder Excel</a> · <a href="factuur-maken-zonder-word.html">zonder Word</a> · <a href="factuur-maken-zonder-registratie.html">zonder registratie</a> · <a href="factuur-maken-zzp.html">factuur maken als zzp'er</a> · <a href="gratis-factuur-maken.html">gratis factuur maken</a> · <a href="factuur-maken-kor.html">factuur maken met KOR</a> · <a href="kor-calculator.html">KOR-calculator</a></p>
+
+    <section class="section section--tight wrap" aria-label="Meer pagina's">
+      <p class="related">Meer lezen: <a href="factuur-maken-zonder-account.html">zonder account</a> · <a href="factuur-maken-zonder-abonnement.html">zonder abonnement</a> · <a href="factuur-maken-op-telefoon.html">op je telefoon</a> · <a href="factuur-maken-zonder-boekhoudprogramma.html">zonder boekhoudprogramma</a> · <a href="factuur-maken-zonder-excel.html">zonder Excel</a> · <a href="factuur-maken-zonder-word.html">zonder Word</a> · <a href="factuur-maken-zonder-registratie.html">zonder registratie</a> · <a href="factuur-maken-zzp.html">factuur maken als zzp'er</a> · <a href="gratis-factuur-maken.html">gratis factuur maken</a> · <a href="factuur-maken-kor.html">factuur maken met KOR</a> · <a href="kor-calculator.html">KOR-calculator</a></p>
     </section>
   </main>
 
@@ -243,26 +346,38 @@
       <div class="disclosure">
         <span>Factuurling is een initiatief van Loosely Coupled — KvK: 63691051 · Btw-id: NL001155966B17 · Rosestraat 1137 3071AL Rotterdam, Nederland · ceo@looselycoupled.nl. Vrijgesteld van btw o.g.v. de KOR.</span>
       </div>
-      <div style="font-size:0.75rem;margin-top:6px"><a href="https://founderstoolkit.org/" rel="noopener">Vermeld op Founders Toolkit</a></div>
+      <div class="toolkit"><a href="https://founderstoolkit.org/" rel="noopener">Vermeld op Founders Toolkit</a></div>
     </div>
   </footer>
 
   <div class="modal-backdrop" id="proModal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
-      <h3 id="proModalTitle">Pro ontgrendelen</h3>
+      <h2 id="proModalTitle">Pro ontgrendelen</h2>
       <p>Heb je Pro gekocht? Plak hier de sleutel uit je e-mail. Op dit apparaat wordt Pro daarna automatisch onthouden.</p>
-      <div class="row">
-        <div><label for="licenseInput">Pro-sleutel</label><input id="licenseInput" placeholder="KF-XXXX-XXXX-XXXX" autocomplete="off"></div>
+      <div class="field">
+        <label for="licenseInput">Pro-sleutel</label>
+        <input id="licenseInput" type="text" placeholder="KF-XXXX-XXXX-XXXX" autocomplete="off">
       </div>
       <div class="actions">
         <button class="btn primary" id="activateBtn" type="button">Activeer</button>
-        <button class="btn" id="closeModalBtn" type="button">Sluiten</button>
+        <button class="btn secondary" id="closeModalBtn" type="button">Sluiten</button>
       </div>
-      <p id="licenseMsg" style="margin:10px 0 0;font-size:0.85rem"></p>
+      <p class="hint" id="licenseMsg"></p>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop" id="newModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="newModalTitle">
+      <h2 id="newModalTitle">Nieuwe factuur</h2>
+      <p>Nieuwe factuur starten? Je huidige klant, factuurregels en notities worden vervangen.</p>
+      <div class="actions">
+        <button class="btn primary" id="cancelNewBtn" type="button">Behoud huidige factuur</button>
+        <button class="btn secondary" id="confirmNewBtn" type="button">Nieuwe factuur starten</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
 </html>
